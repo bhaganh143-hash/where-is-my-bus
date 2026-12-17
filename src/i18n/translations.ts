@@ -4,6 +4,10 @@ export const TRANSLATIONS = {
   en: {
     appName: 'WHERE IS MY BUS?',
     tagline: 'West Bengal Smart Transit & Offline Bus Directory',
+    heroTitle: 'Find Every Bus Across West Bengal',
+    heroPill: 'West Bengal • Offline-First + Passenger GPS',
+    viewAll: 'View All →',
+    exploreDirectory: 'Explore Directory →',
     devFixtureBanner:
       'DEVELOPMENT TEST FIXTURES ACTIVE — Sample routes shown for testing only and are NOT official live bus services. Connect Supabase or import verified buses in Admin.',
     offlineBanner: 'Offline Mode — Showing cached directory. Live positions may be stale.',
@@ -100,6 +104,10 @@ export const TRANSLATIONS = {
   bn: {
     appName: 'WHERE IS MY BUS?',
     tagline: 'পশ্চিমবঙ্গ স্মার্ট বাস ডিরেক্টরি ও লাইভ ট্র্যাকিং',
+    heroTitle: 'পশ্চিমবঙ্গের প্রতিটি বাস খুঁজুন সহজেই',
+    heroPill: 'পশ্চিমবঙ্গ • অফলাইন-ফার্স্ট + যাত্রী জিপিএস',
+    viewAll: 'সব দেখুন →',
+    exploreDirectory: 'ডিরেক্টরি দেখুন →',
     devFixtureBanner:
       'ডেভেলপমেন্ট টেস্ট ডেটা চালু আছে — এগুলি শুধুমাত্র পরীক্ষার জন্য, প্রকৃত বাস পরিষেবা নয়।',
     offlineBanner: 'অফলাইন মোড — সংরক্ষিত বাস তথ্য দেখানো হচ্ছে। লাইভ অবস্থান পুরনো হতে পারে।',

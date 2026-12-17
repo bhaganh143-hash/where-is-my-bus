@@ -179,14 +179,16 @@ export function BusDetailsPage() {
     }
     const midStop = bus.route.stops[Math.min(2, bus.route.stops.length - 1)] ?? bus.route.stops[0];
     if (!midStop) return;
+    // Slight realistic progression along the stop corridor with valid accuracy & heading
+    const jitter = (Math.random() - 0.5) * 0.0008;
     pushPassengerGpsObservation({
-      latitude: midStop.latitude + (Math.random() - 0.5) * 0.002,
-      longitude: midStop.longitude + (Math.random() - 0.5) * 0.002,
+      latitude: Number((midStop.latitude + jitter).toFixed(6)),
+      longitude: Number((midStop.longitude + jitter).toFixed(6)),
       accuracyMeters: 14,
       speedMps: 11.5, // ~41.4 km/h
-      headingDeg: 295,
+      headingDeg: 315,
     });
-    flashToast('Submitted test GPS ping on fixture route — aggregated position updated!');
+    flashToast('Submitted test GPS ping on fixture route — aggregated LIVE GPS position updated!');
   };
 
   const handleManualReportSubmit = async (e: React.FormEvent) => {
@@ -741,29 +743,39 @@ export function BusDetailsPage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-5 gap-1.5 max-w-[240px] mx-auto py-2">
-                {Array.from({ length: Math.min(40, totalSeatsCount) }).map((_, i) => {
-                  const isAisle = i % 5 === 2;
-                  if (isAisle) {
-                    return <div key={`aisle-${i}`} className="h-7" />;
-                  }
-                  const seatIdx = i - Math.floor(i / 5);
+              <div className="space-y-1.5 max-w-[260px] mx-auto py-2">
+                {Array.from({ length: Math.ceil(totalSeatsCount / 4) }).map((_, rowIdx) => {
+                  const rowStart = rowIdx * 4 + 1;
+                  const seatsInRow = [rowStart, rowStart + 1, null, rowStart + 2, rowStart + 3];
                   const isUnknown = bus.occupancy.level === 'OCCUPANCY_UNKNOWN' || approxRemaining === null;
                   const occupiedSeats = approxRemaining !== null ? Math.max(0, totalSeatsCount - approxRemaining) : 0;
-                  const likelyOccupied = !isUnknown && seatIdx < occupiedSeats;
 
                   return (
-                    <div
-                      key={`seat-${i}`}
-                      className={`h-7 rounded-md border text-[9px] font-mono flex items-center justify-center ${
-                        isUnknown
-                          ? 'bg-slate-800/70 border-slate-600/50 text-slate-400'
-                          : likelyOccupied
-                            ? 'bg-violet-600/35 border-violet-400/50 text-violet-200'
-                            : 'bg-lime-400/20 border-lime-400/50 text-lime-300'
-                      }`}
-                    >
-                      {seatIdx + 1}
+                    <div key={`row-${rowIdx}`} className="grid grid-cols-5 gap-1.5">
+                      {seatsInRow.map((seatNum, colIdx) => {
+                        if (seatNum === null) {
+                          return <div key={`aisle-${rowIdx}-${colIdx}`} className="h-7" />;
+                        }
+                        if (seatNum > totalSeatsCount) {
+                          return <div key={`empty-${rowIdx}-${colIdx}`} className="h-7" />;
+                        }
+                        const likelyOccupied = !isUnknown && seatNum <= occupiedSeats;
+
+                        return (
+                          <div
+                            key={`seat-${seatNum}`}
+                            className={`h-7 rounded-md border text-[10px] font-mono font-semibold flex items-center justify-center ${
+                              isUnknown
+                                ? 'bg-slate-800/70 border-slate-600/50 text-slate-400'
+                                : likelyOccupied
+                                  ? 'bg-violet-600/35 border-violet-400/50 text-violet-200'
+                                  : 'bg-lime-400/20 border-lime-400/50 text-lime-300'
+                            }`}
+                          >
+                            {seatNum}
+                          </div>
+                        );
+                      })}
                     </div>
                   );
                 })}

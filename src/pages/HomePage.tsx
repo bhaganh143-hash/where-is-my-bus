@@ -221,10 +221,10 @@ export function HomePage() {
             <div>
               <span className="neon-lime-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold">
                 <Sparkles className="h-3.5 w-3.5" />
-                West Bengal • Offline-First + Passenger GPS
+                {tr.heroPill}
               </span>
               <h1 className="text-2xl sm:text-3xl font-black mt-2 tracking-tight">
-                Find Every Bus Across West Bengal
+                {tr.heroTitle}
               </h1>
             </div>
 
@@ -516,7 +516,7 @@ export function HomePage() {
             {tr.topCities}
           </h2>
           <Link to="/buses" className="text-xs font-semibold text-cyan-400 hover:underline">
-            View All →
+            {tr.viewAll}
           </Link>
         </div>
 
@@ -569,7 +569,7 @@ export function HomePage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold">{tr.popularRoutes}</h2>
           <Link to="/buses?sort=popular" className="text-xs font-semibold text-cyan-400 hover:underline">
-            Explore Directory →
+            {tr.exploreDirectory}
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

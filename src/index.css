@@ -192,3 +192,58 @@ html.light .neon-lime-pill {
   font-family: inherit;
   z-index: 1;
 }
+
+/* ============================================================================
+   High-Contrast Light Mode Overrides (ensures WCAG AA legibility across inputs,
+   glass surfaces, tabs, and neon accent badges on light backgrounds)
+   ============================================================================ */
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #091330 !important;
+  border-color: rgba(37, 99, 235, 0.28) !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.light .bg-slate-950\/45,
+html.light .bg-slate-950\/50,
+html.light .bg-slate-950\/40,
+html.light .bg-slate-950\/35,
+html.light .bg-slate-950\/30 {
+  background-color: rgba(226, 236, 255, 0.72) !important;
+  border-color: rgba(37, 99, 235, 0.2) !important;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0369a1 !important;
+}
+
+html.light .text-lime-300,
+html.light .text-lime-400 {
+  color: #3f6212 !important;
+}
+
+html.light .text-violet-300,
+html.light .text-violet-400 {
+  color: #5b21b6 !important;
+}
+
+html.light .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html.light .text-amber-300,
+html.light .text-amber-200 {
+  color: #92400e !important;
+}
+
+html.light header .bg-clip-text {
+  background-image: linear-gradient(90deg, #0c2262 0%, #1d4ed8 55%, #5b21b6 100%) !important;
+}
+
