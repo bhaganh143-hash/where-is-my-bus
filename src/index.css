@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ============================================================================
+   WHERE IS MY BUS? — Futuristic 3D Liquid Glass Design System
+   Colors: Midnight Navy, Deep Electric Blue, Neon Lime, Cyan, Violet
+   GPU-friendly transforms optimized for 3-4GB RAM Android devices
+   ============================================================================ */
+
+:root {
+  --bg-primary: #060b1e;
+  --bg-secondary: #0c1738;
+  --bg-elevated: rgba(16, 30, 72, 0.72);
+  --glass-bg: rgba(15, 29, 68, 0.58);
+  --glass-border: rgba(0, 240, 255, 0.22);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --text-primary: #f1f6ff;
+  --text-secondary: #9bb1db;
+  --accent-cyan: #00f0ff;
+  --accent-lime: #a3ff12;
+  --accent-violet: #7c3aed;
+  --accent-electric: #2563eb;
+  --shadow-3d: 0 18px 40px -14px rgba(0, 0, 0, 0.75), 0 0 24px -8px rgba(0, 240, 255, 0.25);
+}
+
+html.light {
+  --bg-primary: #eef4ff;
+  --bg-secondary: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(37, 99, 235, 0.2);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --text-primary: #091330;
+  --text-secondary: #435782;
+  --accent-cyan: #0284c7;
+  --accent-lime: #4d7c0f;
+  --accent-violet: #6d28d9;
+  --accent-electric: #1d4ed8;
+  --shadow-3d: 0 14px 32px -12px rgba(17, 40, 107, 0.18), 0 0 18px -6px rgba(37, 99, 235, 0.14);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Bengali', sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Spatial background atmosphere — pure CSS gradients, zero heavy canvas */
+.cyber-mesh-bg {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.18), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(163, 255, 18, 0.08), transparent 42%);
+}
+
+html.light .cyber-mesh-bg {
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(37, 99, 235, 0.12), transparent 38%),
+    radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.11), transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(2, 132, 199, 0.08), transparent 45%);
+}
+
+/* Liquid frosted glass panels */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-3d), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* 3D floating card with GPU-friendly transform */
+.card-3d {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-3d), inset 0 1px 0 var(--glass-highlight);
+  transform: translateZ(0);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+  will-change: transform;
+}
+
+.card-3d:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(0, 240, 255, 0.45);
+}
+
+.card-3d:active {
+  transform: translate3d(0, 0, 0) scale(0.99);
+}
+
+/* Holographic hero accent */
+.holo-gradient {
+  background: linear-gradient(135deg, #0c2262 0%, #1d398f 42%, #4c1d95 82%, #0e7490 100%);
+}
+
+.holo-button {
+  background: linear-gradient(135deg, #00d2ff 0%, #2563eb 52%, #7c3aed 100%);
+  box-shadow: 0 10px 26px -6px rgba(0, 210, 255, 0.55);
+  color: #ffffff;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.holo-button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.holo-button:active {
+  transform: scale(0.98);
+}
+
+.neon-lime-pill {
+  background: rgba(163, 255, 18, 0.14);
+  border: 1px solid rgba(163, 255, 18, 0.45);
+  color: #a3ff12;
+}
+
+html.light .neon-lime-pill {
+  background: rgba(77, 124, 15, 0.12);
+  border: 1px solid rgba(77, 124, 15, 0.35);
+  color: #3f6212;
+}
+
+/* Animated route line */
+@keyframes routeFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.animated-route-line {
+  background: linear-gradient(180deg, #00f0ff, #7c3aed, #a3ff12, #00f0ff);
+  background-size: 100% 200%;
+  animation: routeFlow 3.2s linear infinite;
+}
+
+/* Pulsing bus marker */
+@keyframes busPulse {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.65);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(0, 240, 255, 0);
+  }
+  100% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0);
+  }
+}
+
+.bus-marker-pulse {
+  animation: busPulse 2s ease-out infinite;
+}
+
+/* Smooth fade-slide page transition */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom thin scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet dark styling adjustment */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
