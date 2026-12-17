@@ -129,58 +129,58 @@ CREATE POLICY "sync_versions_admin_write" ON public.sync_versions FOR ALL USING 
 -- PROFILES & USER PERSONAL TABLES
 -- ============================================================================
 CREATE POLICY "profiles_read_own_or_admin" ON public.profiles
-  FOR SELECT USING (auth.uid() = id OR public.is_admin());
+  FOR SELECT TO authenticated USING ((SELECT auth.uid()) = id OR public.is_admin());
 
 CREATE POLICY "profiles_update_own" ON public.profiles
-  FOR UPDATE USING (auth.uid() = id)
+  FOR UPDATE TO authenticated USING ((SELECT auth.uid()) = id)
   WITH CHECK (
-    auth.uid() = id
-    AND role_id = (SELECT role_id FROM public.profiles WHERE id = auth.uid())
-    AND is_suspended = (SELECT is_suspended FROM public.profiles WHERE id = auth.uid())
+    (SELECT auth.uid()) = id
+    AND role_id = (SELECT role_id FROM public.profiles WHERE id = (SELECT auth.uid()))
+    AND is_suspended = (SELECT is_suspended FROM public.profiles WHERE id = (SELECT auth.uid()))
   );
 
 CREATE POLICY "profiles_admin_all" ON public.profiles
-  FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+  FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 CREATE POLICY "favourites_own" ON public.favourites
-  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+  FOR ALL TO authenticated USING ((SELECT auth.uid()) = user_id) WITH CHECK ((SELECT auth.uid()) = user_id);
 
 CREATE POLICY "recent_searches_own" ON public.recent_searches
-  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+  FOR ALL TO authenticated USING ((SELECT auth.uid()) = user_id) WITH CHECK ((SELECT auth.uid()) = user_id);
 
 CREATE POLICY "notifications_own_read_update" ON public.notifications
-  FOR SELECT USING (auth.uid() = user_id OR public.is_admin());
+  FOR SELECT TO authenticated USING ((SELECT auth.uid()) = user_id OR public.is_admin());
 CREATE POLICY "notifications_own_mark_read" ON public.notifications
-  FOR UPDATE USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+  FOR UPDATE TO authenticated USING ((SELECT auth.uid()) = user_id) WITH CHECK ((SELECT auth.uid()) = user_id);
 CREATE POLICY "notifications_admin_insert" ON public.notifications
-  FOR INSERT WITH CHECK (public.is_admin());
+  FOR INSERT TO authenticated WITH CHECK (public.is_admin());
 
 CREATE POLICY "contribution_points_own_read" ON public.contribution_points
-  FOR SELECT USING (auth.uid() = user_id OR public.is_admin());
+  FOR SELECT TO authenticated USING ((SELECT auth.uid()) = user_id OR public.is_admin());
 CREATE POLICY "contribution_points_admin_write" ON public.contribution_points
-  FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+  FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 -- ============================================================================
 -- CRITICAL PRIVACY ISOLATION: PASSENGER GPS SESSIONS & RAW LOCATION REPORTS
 -- Ordinary users and public callers can NEVER read another passenger's GPS data.
 -- ============================================================================
 CREATE POLICY "journey_sessions_own_only" ON public.journey_sessions
-  FOR ALL USING (auth.uid() = user_id OR public.is_admin())
-  WITH CHECK (auth.uid() = user_id);
+  FOR ALL TO authenticated USING ((SELECT auth.uid()) = user_id OR public.is_admin())
+  WITH CHECK ((SELECT auth.uid()) = user_id);
 
 CREATE POLICY "location_reports_insert_own_session" ON public.location_reports
-  FOR INSERT WITH CHECK (
+  FOR INSERT TO authenticated WITH CHECK (
     EXISTS (
       SELECT 1 FROM public.journey_sessions js
-      WHERE js.id = session_id AND js.user_id = auth.uid() AND js.is_active = TRUE
+      WHERE js.id = session_id AND js.user_id = (SELECT auth.uid()) AND js.is_active = TRUE
     )
   );
 
 CREATE POLICY "location_reports_read_own_or_admin_only" ON public.location_reports
-  FOR SELECT USING (
+  FOR SELECT TO authenticated USING (
     public.is_admin() OR EXISTS (
       SELECT 1 FROM public.journey_sessions js
-      WHERE js.id = session_id AND js.user_id = auth.uid()
+      WHERE js.id = session_id AND js.user_id = (SELECT auth.uid())
     )
   );
 

@@ -14,10 +14,11 @@ EXCEPTION WHEN OTHERS THEN
   RAISE NOTICE 'PostGIS extension unavailable; using validated numeric lat/lng + bounding box indexes.';
 END $$;
 
--- Shared updated_at trigger function
+-- Shared updated_at trigger function (pinned search_path for Supabase security advisors)
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 BEGIN
   NEW.updated_at = NOW();

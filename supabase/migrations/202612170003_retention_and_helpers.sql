@@ -98,13 +98,20 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF auth.uid() IS NULL THEN
+  IF (SELECT auth.uid()) IS NULL THEN
     RAISE EXCEPTION 'Authentication required';
   END IF;
-  DELETE FROM public.journey_sessions WHERE user_id = auth.uid();
-  DELETE FROM public.favourites WHERE user_id = auth.uid();
-  DELETE FROM public.recent_searches WHERE user_id = auth.uid();
-  DELETE FROM public.notifications WHERE user_id = auth.uid();
-  DELETE FROM public.profiles WHERE id = auth.uid();
+  DELETE FROM public.journey_sessions WHERE user_id = (SELECT auth.uid());
+  DELETE FROM public.favourites WHERE user_id = (SELECT auth.uid());
+  DELETE FROM public.recent_searches WHERE user_id = (SELECT auth.uid());
+  DELETE FROM public.notifications WHERE user_id = (SELECT auth.uid());
+  DELETE FROM public.profiles WHERE id = (SELECT auth.uid());
 END;
 $$;
+
+-- Restrict privileged maintenance RPC strictly to service_role (never callable by PUBLIC/anon)
+REVOKE ALL ON FUNCTION public.purge_expired_raw_telemetry(INTEGER) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.purge_expired_raw_telemetry(INTEGER) TO service_role;
+
+REVOKE ALL ON FUNCTION public.delete_my_account() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.delete_my_account() TO authenticated;
