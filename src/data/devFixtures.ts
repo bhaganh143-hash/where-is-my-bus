@@ -127,7 +127,7 @@ export function buildDevFixtureBuses(): BusRecord[] {
       lastVerifiedDate: nowIso,
       isActive: true,
       isDevFixture: true,
-      version: 1,
+      version: 2,
       updatedAt: nowIso,
       route: {
         id: 'route-fixture-kol-dgp',
@@ -411,7 +411,7 @@ export function buildDevFixtureBuses(): BusRecord[] {
       lastVerifiedDate: nowIso,
       isActive: true,
       isDevFixture: true,
-      version: 1,
+      version: 2,
       updatedAt: nowIso,
       route: {
         id: 'route-fixture-hwh-dga',
@@ -664,7 +664,7 @@ export function buildDevFixtureBuses(): BusRecord[] {
       lastVerifiedDate: nowIso,
       isActive: true,
       isDevFixture: true,
-      version: 1,
+      version: 2,
       updatedAt: nowIso,
       route: {
         id: 'route-fixture-kol-sgu',
@@ -887,7 +887,7 @@ export function buildDevFixtureBuses(): BusRecord[] {
       lastVerifiedDate: nowIso,
       isActive: true,
       isDevFixture: true,
-      version: 1,
+      version: 2,
       updatedAt: nowIso,
       route: {
         id: 'route-fixture-dgp-asn',
@@ -1110,7 +1110,7 @@ export function buildDevFixtureBuses(): BusRecord[] {
       lastVerifiedDate: nowIso,
       isActive: true,
       isDevFixture: true,
-      version: 1,
+      version: 2,
       updatedAt: nowIso,
       route: {
         id: 'route-fixture-kol-blp',
@@ -1333,7 +1333,7 @@ export function buildDevFixtureBuses(): BusRecord[] {
       lastVerifiedDate: null,
       isActive: true,
       isDevFixture: true,
-      version: 1,
+      version: 2,
       updatedAt: nowIso,
       route: {
         id: 'route-fixture-kgp-hld',

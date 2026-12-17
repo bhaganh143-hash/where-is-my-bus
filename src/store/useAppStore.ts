@@ -254,10 +254,19 @@ export const useAppStore = create<AppState>((set, get) => ({
     const engine = await initOfflineDatabase();
     const snapshot = await loadFullOfflineSnapshot();
 
-    const buses = snapshot.buses.length > 0 ? snapshot.buses : buildDevFixtureBuses();
-    if (snapshot.buses.length === 0) {
-      await saveBusesToOfflineCache(buses);
-    }
+    const freshFixtures = buildDevFixtureBuses();
+    const freshById = new Map(freshFixtures.map((f) => [f.id, f]));
+    const buses =
+      snapshot.buses.length > 0
+        ? snapshot.buses.map((cached) => {
+            const newerFixture = freshById.get(cached.id);
+            if (cached.isDevFixture && newerFixture && newerFixture.version > cached.version) {
+              return newerFixture;
+            }
+            return cached;
+          })
+        : freshFixtures;
+    await saveBusesToOfflineCache(buses);
 
     const savedLang = await saveOrLoadPref<LanguageCode>('lang', 'en');
     const savedTheme = await saveOrLoadPref<ThemeMode>('theme', 'dark');

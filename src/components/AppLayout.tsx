@@ -220,10 +220,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
       {/* Honest Development Fixture Notice */}
       {hasDevFixtures && (
-        <div className="bg-blue-950/70 border-b border-cyan-400/20 px-4 py-1.5">
-          <div className="max-w-6xl mx-auto text-[11px] text-cyan-200/90 flex items-center justify-between gap-2">
+        <div className="bg-blue-950/85 border-b border-cyan-400/25 px-4 py-1.5">
+          <div className="max-w-6xl mx-auto text-[11px] text-cyan-100 flex items-center justify-between gap-2">
             <span>{tr.devFixtureBanner}</span>
-            <Link to="/admin" className="text-lime-300 font-semibold whitespace-nowrap hover:underline">
+            <Link to="/admin" className="text-white underline font-bold whitespace-nowrap hover:text-cyan-200">
               Admin Import →
             </Link>
           </div>
